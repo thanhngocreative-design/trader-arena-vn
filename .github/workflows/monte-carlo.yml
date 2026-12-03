@@ -37,6 +37,8 @@ jobs:
         run: python -m pytest tests/test_monte_carlo.py tests/test_monte_carlo_ui.py -q
       - name: Generate hypothetical scenarios from verified full NAV only
         run: python -u run_monte_carlo.py
+      - name: Verify fresh analysis matches every published book and preset
+        run: MONTE_REQUIRE_FRESH=1 python -m pytest tests/test_monte_carlo_ui.py -q
       - name: Persist analysis without changing trading books
         run: |
           git config user.name 'github-actions[bot]'
