@@ -39,11 +39,11 @@ jobs:
       - name: Verify causal execution and paper accounting
         run: python -m pytest -q
       - name: Bank completed real sessions and replay monthly300 accounts
-        run: python -u paper_replay.py
+        run: python -u ops/retry_market_stage.py paper_replay.py
       - name: Replay 57 independent fixed146 paper accounts
-        run: python -u paper_pipeline_stage.py fixed146
+        run: python -u ops/retry_market_stage.py paper_pipeline_stage.py fixed146
       - name: Replay 57 independent effective-date VN30 paper accounts
-        run: python -u paper_pipeline_stage.py vn30
+        run: python -u ops/retry_market_stage.py paper_pipeline_stage.py vn30
       - name: Verify all Paper universes and publish compact session health
         run: python -u replay_health.py
       - name: Persist immutable source inputs and verified replay results
